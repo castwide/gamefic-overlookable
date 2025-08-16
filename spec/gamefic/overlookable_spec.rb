@@ -6,7 +6,7 @@ RSpec.describe Gamefic::Overlookable do
       include Gamefic::Standard
 
       seed do
-        @room = make Room, name: 'room', description: 'A room with four walls and a ceiling.'
+        @room = make Gamefic::Standard::Room, name: 'room', description: 'A room with four walls and a ceiling.'
         @room.overlook 'walls//four', 'ceiling'
       end
 
@@ -31,16 +31,16 @@ RSpec.describe Gamefic::Overlookable do
   end
 
   it 'adds scenery from parameters' do
-    thing = plot.make(Thing, name: 'thing', description: 'A thing with a bump.', scenery: ['bump'])
+    thing = plot.make(Gamefic::Standard::Thing, name: 'thing', description: 'A thing with a bump.', scenery: ['bump'])
     expect(thing.children).to be_one
-    expect(thing.children.first).to be_a(Scenery)
+    expect(thing.children.first).to be_a(Gamefic::Standard::Scenery)
     expect(thing.children.first.name).to eq('bump')
   end
 
   it 'adds rubble from parameters' do
-    thing = plot.make(Thing, name: 'thing', description: 'A thing with a bump.', rubble: ['bump'])
+    thing = plot.make(Gamefic::Standard::Thing, name: 'thing', description: 'A thing with a bump.', rubble: ['bump'])
     expect(thing.children).to be_one
-    expect(thing.children.first).to be_a(Rubble)
+    expect(thing.children.first).to be_a(Gamefic::Standard::Rubble)
     expect(thing.children.first.name).to eq('bump')
   end
 end

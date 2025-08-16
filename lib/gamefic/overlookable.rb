@@ -35,7 +35,7 @@ module Gamefic
     # @param names [Array<String>] Names or name/synonym arrays
     # @param type [Class<Entity>] The type of overlookable entity (default is Scenery)
     # @return [Array<Entity>]
-    def overlook *names, type: Scenery
+    def overlook *names, type: Gamefic::Standard::Scenery
       names.map do |input|
         parts = input.split('//')
         name = parts[0].to_s.strip
@@ -43,6 +43,8 @@ module Gamefic
         type.new(name: name, synonyms: synonyms, parent: self)
       end
     end
+
+    protected
 
     # A shortcut to overlookable Scenery that can be called from `make` parameters.
     #
@@ -54,7 +56,7 @@ module Gamefic
     # @param [Array<String>]
     # @return [void]
     def scenery= names
-      overlook(*names, type: Scenery)
+      overlook(*names, type: Gamefic::Standard::Scenery)
     end
 
     # A shortcut to overlookable Rubble that can be called from `make` parameters.
@@ -67,7 +69,7 @@ module Gamefic
     # @param [Array<String>]
     # @return [void]
     def rubble= names
-      overlook(*names, type: Rubble)
+      overlook(*names, type: Gamefic::Standard::Rubble)
     end
   end
 end
